@@ -1,0 +1,1134 @@
+/* ==UserStyle==
+@name           Reddit Neon Cyberyadix Remix
+@namespace      crusher/reddit-neon-cyberyadix
+@version        2026.03.24.1
+@description    Extensive neon cyberpunk Reddit theme inspired by YAD's Youtube Cyberyadix style
+@author         TheAnonymousCrusher
+@license        MIT
+@preprocessor   default
+==/UserStyle== */
+
+@font-face {
+  font-family: "Orbitron Neon";
+  src: url("https://fonts.gstatic.com/s/orbitron/v31/yMJMMIlzdpvBhQQL_SC3X9yhF25-T1nysimBoWgz.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Oxanium Neon";
+  src: url("https://fonts.gstatic.com/s/oxanium/v14/RrQPboN_4yJ0JmiMUW7sIGjd1IA9G83JfkiLD3U.woff2") format("woff2");
+  font-display: swap;
+}
+
+@-moz-document domain("reddit.com") {
+  :root,
+  html,
+  body,
+  .theme-light,
+  .theme-dark,
+  .theme-rpl,
+  .theme-beta {
+    color-scheme: dark !important;
+    accent-color: #ff0059;
+
+    /* Quick edit knobs */
+    --font-ui: "Oxanium Neon", system-ui, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Orbitron Neon", "Oxanium Neon", system-ui, "Segoe UI", Roboto, sans-serif;
+
+    --acc: #ff0059;
+    --acc2: #4cffc1;
+    --acc3: rgba(255, 0, 89, 0.18);
+    --acc4: rgba(76, 255, 193, 0.18);
+
+    --bg0: rgba(77, 77, 77, 0.15);
+    --bg1: #42124a;
+    --bg2: #1e0821;
+    --bg3: #ff0059;
+    --bg4: #00eaff;
+
+    --panel: rgba(30, 8, 33, 0.76);
+    --panel-strong: rgba(24, 6, 27, 0.90);
+    --panel-soft: rgba(42, 10, 48, 0.64);
+    --panel-hover: rgba(255, 0, 89, 0.08);
+    --scrim: rgba(4, 0, 5, 0.88);
+
+    --surface0: rgba(255, 0, 89, 0.08);
+    --surface1: rgba(127, 165, 255, 0.10);
+    --surface2: rgba(76, 255, 193, 0.16);
+
+    --tx1: #ffb300;
+    --tx2: #08cef1;
+    --tx3: #7fa5ff;
+    --tx4: #ff0076;
+    --tx5: #0076ff;
+    --muted: #8f7aa3;
+
+    --lg1: #ffd900;
+    --lg4: #ffc233;
+    --topicons: #00e1ff;
+
+    --line: rgba(127, 165, 255, 0.18);
+    --line-strong: rgba(255, 0, 89, 0.36);
+    --line-cyan: rgba(76, 255, 193, 0.28);
+
+    --rep1: repeating-linear-gradient(to top, rgba(255, 255, 255, 0.031) 0 2px, transparent 2px 4px);
+    --borderc: linear-gradient(225deg, #ff0059 0%, #ff0059 75%, rgba(255, 115, 0, 0) 75%);
+    --wallpa1: url("https://mir-s3-cdn-cf.behance.net/project_modules/fs/c7286551396917.58ec7a3b3e805.jpg");
+    --cyberyadix: url("https://i.ibb.co/0XJdYkv/cyberyadix.png");
+
+    --bw: 1px;
+    --bw2: 1px;
+    --es: 1.15em;
+    --es2: 0.65em;
+
+    --poly1: polygon(
+      var(--es) 0,
+      calc(100% - var(--es)) 0,
+      100% var(--es),
+      100% calc(100% - var(--es)),
+      calc(100% - var(--es)) 100%,
+      var(--es) 100%,
+      0 calc(100% - var(--es)),
+      0 var(--es)
+    );
+
+    --poly2: polygon(
+      calc(var(--es) + 0.5%) var(--bw),
+      calc(99.5% - var(--es)) var(--bw),
+      calc(100% - var(--bw)) calc(0.5% + var(--es)),
+      calc(100% - var(--bw)) calc(99.5% - var(--es)),
+      calc(99.5% - var(--es)) calc(100% - var(--bw)),
+      calc(0.5% + var(--es)) calc(100% - var(--bw)),
+      var(--bw) calc(99.5% - var(--es)),
+      var(--bw) calc(var(--es) + 0.5%)
+    );
+
+    --poly-chip1: polygon(
+      0 0,
+      calc(100% - var(--es2)) 0,
+      100% var(--es2),
+      100% calc(100% - var(--es2)),
+      calc(100% - var(--es2)) 100%,
+      var(--es2) 100%,
+      0 calc(100% - var(--es2)),
+      0 var(--es2)
+    );
+
+    --poly-chip2: polygon(
+      var(--bw2) var(--bw2),
+      calc(100% - var(--bw2) - var(--es2)) var(--bw2),
+      calc(100% - var(--bw2)) calc(var(--es2) + var(--bw2)),
+      calc(100% - var(--bw2)) calc(100% - var(--es2) - var(--bw2)),
+      calc(100% - var(--es2) - var(--bw2)) calc(100% - var(--bw2)),
+      calc(var(--es2) + var(--bw2)) calc(100% - var(--bw2)),
+      var(--bw2) calc(100% - var(--es2) - var(--bw2)),
+      var(--bw2) calc(var(--es2) + var(--bw2))
+    );
+
+    --poly-search: polygon(
+      var(--es) 0,
+      100% 0,
+      100% var(--es),
+      100% 100%,
+      0 100%,
+      0 calc(100% - var(--es)),
+      0 var(--es)
+    );
+
+    --poly-search2: polygon(
+      calc(var(--es) + 0.5%) var(--bw),
+      calc(100% - var(--bw)) var(--bw),
+      calc(100% - var(--bw)) calc(100% - var(--bw)),
+      var(--bw) calc(100% - var(--bw)),
+      var(--bw) calc(99.5% - var(--es)),
+      var(--bw) calc(var(--es) + 0.5%)
+    );
+
+    /* Reddit token overrides */
+    --color-pizzaRed: var(--acc) !important;
+    --color-global-brand-orangered: var(--acc) !important;
+    --color-global-focus: var(--acc2) !important;
+    --color-interactive-content-disabled: var(--muted) !important;
+    --color-interactive-background-disabled: rgba(66, 18, 74, 0.48) !important;
+    --color-interactive-pressed: var(--surface1) !important;
+
+    --color-neutral-content: var(--tx1) !important;
+    --color-neutral-content-disabled: var(--muted) !important;
+    --color-neutral-content-weak: var(--tx3) !important;
+    --color-neutral-content-strong: var(--tx1) !important;
+    --color-global-white: #ffffff !important;
+
+    --color-neutral-background: var(--panel-strong) !important;
+    --color-neutral-background-selected: var(--surface0) !important;
+    --color-neutral-background-weak: var(--panel) !important;
+    --color-neutral-background-medium: var(--panel-soft) !important;
+    --color-neutral-background-strong: #140516 !important;
+    --color-neutral-background-hover: var(--panel-hover) !important;
+
+    --color-neutral-border: var(--line) !important;
+    --color-neutral-border-medium: rgba(255, 0, 89, 0.22) !important;
+    --color-neutral-border-weak: rgba(127, 165, 255, 0.14) !important;
+    --color-neutral-border-strong: rgba(76, 255, 193, 0.30) !important;
+
+    --color-primary: var(--tx2) !important;
+    --color-primary-hover: var(--lg4) !important;
+    --color-primary-visited: var(--tx3) !important;
+    --color-primary-background: var(--acc) !important;
+    --color-primary-background-hover: #ff2d79 !important;
+    --color-primary-background-selected: #ff2d79 !important;
+    --color-primary-onBackground: #ffffff !important;
+    --color-primary-onBackground-selected: #ffffff !important;
+
+    --color-secondary: var(--tx3) !important;
+    --color-secondary-hover: var(--tx2) !important;
+    --color-secondary-weak: var(--muted) !important;
+    --color-secondary-onBackground: var(--tx1) !important;
+    --color-secondary-background: rgba(66, 18, 74, 0.72) !important;
+    --color-secondary-background-hover: rgba(255, 0, 89, 0.12) !important;
+    --color-secondary-background-selected: rgba(76, 255, 193, 0.14) !important;
+    --color-secondary-plain: var(--tx3) !important;
+    --color-secondary-plain-hover: var(--tx2) !important;
+    --color-secondary-plain-weak: var(--muted) !important;
+
+    --color-danger-background: #ff0059 !important;
+    --color-danger-background-disabled: rgba(255, 0, 89, 0.20) !important;
+    --color-danger-background-hover: #ff1f6d !important;
+    --color-danger-onBackground: #ffffff !important;
+    --color-danger-content: #ff6a95 !important;
+    --color-danger-content-default: #ffffff !important;
+    --color-danger-content-hover: #ff8aac !important;
+
+    --color-success-content: var(--acc2) !important;
+    --color-success-hover: #72ffd2 !important;
+    --color-success-onBackground: var(--bg2) !important;
+    --color-success-background: var(--acc2) !important;
+    --color-success-background-hover: #72ffd2 !important;
+
+    --color-warning-content: var(--tx1) !important;
+    --color-warning-content-hover: var(--lg4) !important;
+    --color-warning-onBackground: var(--bg2) !important;
+    --color-warning-background: #ffd900 !important;
+    --color-warning-background-hover: #ffe23f !important;
+
+    --color-upvote-content: var(--acc) !important;
+    --color-upvote-disabled: var(--muted) !important;
+    --color-upvote-onBackground: #ffffff !important;
+    --color-upvote-background: var(--panel-strong) !important;
+    --color-upvote-background-hover: rgba(255, 0, 89, 0.14) !important;
+    --color-upvote-background-disabled: rgba(66, 18, 74, 0.44) !important;
+
+    --color-downvote-content: var(--acc2) !important;
+    --color-downvote-content-weak: var(--tx2) !important;
+    --color-downvote-disabled: var(--muted) !important;
+    --color-downvote-onBackground: #ffffff !important;
+    --color-downvote-background: var(--panel-strong) !important;
+    --color-downvote-background-hover: rgba(76, 255, 193, 0.14) !important;
+    --color-downvote-background-disabled: rgba(66, 18, 74, 0.44) !important;
+
+    --color-tone-1: var(--tx1) !important;
+    --color-tone-2: var(--tx3) !important;
+    --color-tone-3: var(--muted) !important;
+    --color-tone-4: rgba(66, 18, 74, 0.85) !important;
+    --color-tone-5: rgba(77, 77, 77, 0.16) !important;
+    --color-tone-6: rgba(76, 255, 193, 0.16) !important;
+    --color-tone-7: var(--bg2) !important;
+
+    --color-avatar-gradient: var(--acc2) !important;
+    --color-transparent-background-hover: rgba(255, 0, 89, 0.08) !important;
+    --color-opacity-50: rgba(30, 8, 33, 0.50) !important;
+    --color-online: var(--acc2) !important;
+    --color-favorite: var(--acc) !important;
+    --color-brand-background: var(--acc) !important;
+    --color-brand-background-hover: #ff2d79 !important;
+    --color-brand-onBackground: #ffffff !important;
+    --color-global-orangered: var(--acc) !important;
+    --color-action-upvote: var(--acc) !important;
+    --color-action-downvote: var(--acc2) !important;
+    --color-banner-error-text: #ffffff !important;
+
+    --shreddit-color-wordmark: var(--acc);
+  }
+
+  html {
+    background:
+      radial-gradient(circle at 15% 0%, rgba(255, 0, 89, 0.12), transparent 28%),
+      radial-gradient(circle at 85% 10%, rgba(76, 255, 193, 0.10), transparent 24%),
+      linear-gradient(180deg, rgba(66, 18, 74, 0.55), rgba(30, 8, 33, 0.95)),
+      var(--wallpa1) center top / cover fixed no-repeat,
+      var(--bg2) !important;
+    scrollbar-color: var(--acc) #140516 !important;
+  }
+
+  body {
+    background: transparent !important;
+    color: var(--tx1) !important;
+    overflow-x: hidden !important;
+    font-family: var(--font-ui) !important;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      var(--rep1),
+      linear-gradient(180deg, rgba(30, 8, 33, 0.18), rgba(30, 8, 33, 0.54));
+    opacity: 0.45;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 8%, rgba(255, 0, 89, 0.12), transparent 22%),
+      radial-gradient(circle at 86% 14%, rgba(76, 255, 193, 0.09), transparent 20%),
+      var(--cyberyadix) no-repeat;
+    background-size: auto, auto, 220px auto;
+    background-position: center, center, right 1.5rem bottom 1.5rem;
+    mix-blend-mode: screen;
+    opacity: 0.12;
+    animation: wallpaperPulse 12s ease-in-out infinite alternate;
+  }
+
+  #SHORTCUT_FOCUSABLE_DIV,
+  shreddit-app,
+  main,
+  [role="main"],
+  [slot="primaryColumn"],
+  [slot="secondaryColumn"] {
+    background: transparent !important;
+  }
+
+  ::selection {
+    background: rgba(255, 0, 89, 0.35);
+    color: #ffffff;
+  }
+
+  * {
+    scrollbar-width: thin;
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #140516;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--acc), var(--acc2));
+    border: 2px solid #140516;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff2d79, #72ffd2);
+  }
+
+  body,
+  input,
+  textarea,
+  select,
+  button {
+    font-family: var(--font-ui) !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  button,
+  a[role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  nav a,
+  #reddit-logo {
+    font-family: var(--font-display) !important;
+    letter-spacing: 0.03em;
+  }
+
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    button,
+    a[role="button"],
+    [role="tab"],
+    [role="menuitem"],
+    nav a
+  ) {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.06);
+  }
+
+  *:focus-visible {
+    outline: 1px solid var(--acc2) !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(76, 255, 193, 0.16) !important;
+  }
+
+  .bg-neutral-background,
+  .bg-neutral-background-weak,
+  .bg-neutral-background-medium,
+  .bg-neutral-background-strong {
+    background-color: transparent !important;
+  }
+
+  .border-neutral-border,
+  .border-neutral-border-medium,
+  .border-neutral-border-weak,
+  .border-neutral-border-strong {
+    border-color: var(--line) !important;
+  }
+
+  .text-neutral-content,
+  .text-neutral-content-strong {
+    color: var(--tx1) !important;
+  }
+
+  .text-neutral-content-weak,
+  .text-secondary,
+  time,
+  small {
+    color: var(--tx3) !important;
+  }
+
+  .text-primary-onBackground {
+    color: var(--tx1) !important;
+  }
+
+  .text-coolgray-350 {
+    color: var(--tx3) !important;
+  }
+
+  a {
+    color: var(--tx2) !important;
+    text-decoration-color: rgba(8, 206, 241, 0.35) !important;
+    transition:
+      color 0.15s ease,
+      text-shadow 0.15s ease,
+      text-decoration-color 0.15s ease;
+  }
+
+  a:visited {
+    color: var(--tx3) !important;
+  }
+
+  a:hover {
+    color: var(--lg4) !important;
+    text-shadow: 0 0 8px currentColor;
+    text-decoration-color: currentColor !important;
+  }
+
+  a[href*="/r/"] {
+    color: var(--tx2) !important;
+  }
+
+  a[href*="/u/"],
+  a[href*="/user/"] {
+    color: var(--tx3) !important;
+  }
+
+  button:hover svg,
+  a:hover svg {
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+
+  #reddit-logo {
+    filter:
+      drop-shadow(0 0 8px var(--acc))
+      drop-shadow(0 0 14px rgba(255, 0, 89, 0.25));
+    animation: neonFlicker 7s infinite alternate;
+  }
+
+  #reddit-logo circle[fill="#FF4500"] {
+    fill: var(--acc) !important;
+  }
+
+  #reddit-logo path[fill="#FFF"],
+  #reddit-logo path[fill="white"],
+  #reddit-logo path[fill="#ffffff"] {
+    fill: #ffffff !important;
+  }
+
+  :where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select,
+    [contenteditable="true"]
+  ) {
+    background:
+      linear-gradient(var(--panel-strong), var(--panel-strong)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.55), rgba(8, 206, 241, 0.35)) border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    color: var(--tx1) !important;
+    caret-color: var(--acc2) !important;
+    clip-path: var(--poly-search);
+    box-shadow:
+      inset 0 0 0 1px rgba(127, 165, 255, 0.06),
+      0 0 10px rgba(8, 206, 241, 0.06);
+  }
+
+  :where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select,
+    [contenteditable="true"]
+  ):focus {
+    outline: none !important;
+    box-shadow:
+      0 0 0 1px var(--acc2),
+      0 0 18px rgba(76, 255, 193, 0.18),
+      inset 0 0 0 1px rgba(76, 255, 193, 0.18) !important;
+  }
+
+  :where(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    textarea,
+    select,
+    [contenteditable="true"]
+  )::placeholder {
+    color: var(--tx3) !important;
+    opacity: 0.85;
+  }
+
+  select option {
+    background: #1a071d !important;
+    color: var(--tx1) !important;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--acc);
+    filter: drop-shadow(0 0 4px rgba(255, 0, 89, 0.40));
+  }
+
+  :where(
+    button,
+    a[role="button"],
+    [role="tab"],
+    summary,
+    faceplate-tab
+  ) {
+    position: relative;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    background:
+      linear-gradient(180deg, rgba(255, 0, 89, 0.15), rgba(30, 8, 33, 0.78)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.55), rgba(8, 206, 241, 0.25)) border-box !important;
+    color: var(--tx1) !important;
+    clip-path: var(--poly-chip1);
+    box-shadow:
+      inset 0 0 0 1px rgba(76, 255, 193, 0.04),
+      0 0 10px rgba(255, 0, 89, 0.08);
+    transition:
+      color 0.15s ease,
+      box-shadow 0.15s ease,
+      background 0.15s ease,
+      transform 0.12s ease;
+    overflow: hidden;
+  }
+
+  :where(
+    button,
+    a[role="button"],
+    [role="tab"],
+    summary,
+    faceplate-tab
+  ):hover {
+    color: var(--acc2) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(76, 255, 193, 0.20),
+      0 0 16px rgba(76, 255, 193, 0.12),
+      0 0 10px rgba(255, 0, 89, 0.08);
+    background:
+      linear-gradient(180deg, rgba(255, 0, 89, 0.20), rgba(30, 8, 33, 0.82)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.65), rgba(76, 255, 193, 0.30)) border-box !important;
+  }
+
+  :where(
+    button,
+    a[role="button"],
+    [role="tab"],
+    summary,
+    faceplate-tab
+  ):active {
+    transform: translateY(1px);
+  }
+
+  :where(
+    button[aria-pressed="true"],
+    [role="tab"][aria-selected="true"],
+    faceplate-tab[aria-selected="true"]
+  ) {
+    color: #ffffff !important;
+    background:
+      linear-gradient(180deg, rgba(255, 0, 89, 0.28), rgba(66, 18, 74, 0.96)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.75), rgba(76, 255, 193, 0.42)) border-box !important;
+    box-shadow:
+      0 0 18px rgba(255, 0, 89, 0.18),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  :where(
+    button[type="submit"],
+    input[type="submit"],
+    [data-testid="post-submit-button"],
+    [data-testid="comment-submit-button"]
+  ) {
+    color: #ffffff !important;
+    background:
+      linear-gradient(180deg, rgba(255, 0, 89, 0.30), rgba(66, 18, 74, 0.96)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.85), rgba(255, 217, 0, 0.40)) border-box !important;
+    box-shadow:
+      0 0 18px rgba(255, 0, 89, 0.18),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  :where(
+    button:disabled,
+    input:disabled,
+    textarea:disabled,
+    select:disabled,
+    [aria-disabled="true"]
+  ) {
+    opacity: 0.45 !important;
+    box-shadow: none !important;
+    filter: saturate(0.65);
+  }
+
+  reddit-header-large,
+  header[role="banner"] {
+    position: relative;
+    background:
+      var(--rep1),
+      linear-gradient(180deg, rgba(30, 8, 33, 0.92), rgba(30, 8, 33, 0.80)) !important;
+    border-bottom: 1px solid var(--line-strong) !important;
+    box-shadow:
+      0 0 20px rgba(255, 0, 89, 0.18),
+      0 1px 0 rgba(76, 255, 193, 0.10);
+    backdrop-filter: blur(10px);
+    clip-path: polygon(100% 0, 100% 88%, 84% 88%, 78% 100%, 22% 100%, 18% 88%, 0 88%, 0 0);
+  }
+
+  reddit-header-large::after,
+  header[role="banner"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 28%;
+    max-width: 240px;
+    height: 3px;
+    background: var(--borderc);
+    box-shadow: 0 0 12px var(--lg1);
+    animation: galaw1 0.5s 1 linear;
+    pointer-events: none;
+  }
+
+  :where(
+    shreddit-subreddit-header,
+    [data-testid="subreddit-header"],
+    .subreddit-header
+  ) {
+    background:
+      linear-gradient(180deg, rgba(30, 8, 33, 0.32), rgba(30, 8, 33, 0.88)),
+      var(--rep1),
+      var(--wallpa1) center / cover no-repeat !important;
+    border-bottom: 1px solid var(--line-strong) !important;
+    box-shadow:
+      inset 0 -1px 0 rgba(76, 255, 193, 0.10),
+      0 0 16px rgba(255, 0, 89, 0.10);
+  }
+
+  reddit-search-large,
+  search-telemetry-tracker {
+    position: relative;
+    display: block;
+    background:
+      linear-gradient(var(--panel-strong), var(--panel-strong)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.72), rgba(8, 206, 241, 0.55)) border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    clip-path: var(--poly-search);
+    box-shadow: 0 0 14px rgba(255, 0, 89, 0.10);
+    overflow: hidden;
+  }
+
+  reddit-search-large::after,
+  search-telemetry-tracker::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 22%;
+    max-width: 120px;
+    height: 2px;
+    background: var(--borderc);
+    box-shadow: 0 0 10px var(--lg1);
+    pointer-events: none;
+  }
+
+  reddit-search-large input,
+  search-telemetry-tracker input {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    clip-path: none !important;
+  }
+
+  faceplate-tabgroup,
+  [role="tablist"] {
+    background: transparent !important;
+  }
+
+  aside,
+  [slot="secondaryColumn"],
+  nav[aria-label="Primary"],
+  nav[aria-label="Communities"],
+  nav[aria-label="Feeds"],
+  [data-testid="left-nav"],
+  [data-testid="frontpage-sidebar"],
+  [data-testid="subreddit-sidebar"] {
+    background:
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.55), rgba(8, 206, 241, 0.25)) border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    clip-path: var(--poly1);
+    box-shadow:
+      0 0 0 1px rgba(255, 0, 89, 0.08),
+      0 0 18px rgba(255, 0, 89, 0.10),
+      inset 0 0 18px rgba(76, 255, 193, 0.04);
+    backdrop-filter: blur(10px) saturate(120%);
+  }
+
+  :where(
+    nav a,
+    [role="menuitem"],
+    aside a,
+    [slot="secondaryColumn"] a
+  ) {
+    position: relative;
+    border-radius: 0 !important;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  :where(
+    nav a,
+    [role="menuitem"],
+    aside a,
+    [slot="secondaryColumn"] a
+  ):hover {
+    background: rgba(255, 0, 89, 0.07) !important;
+    color: var(--lg4) !important;
+    text-shadow: 0 0 8px currentColor;
+  }
+
+  :where(
+    nav a,
+    [role="menuitem"],
+    aside a,
+    [slot="secondaryColumn"] a
+  ):hover::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 20%;
+    bottom: 20%;
+    width: 2px;
+    background: var(--acc);
+    box-shadow: 0 0 10px var(--acc);
+  }
+
+  :where(
+    faceplate-card,
+    faceplate-dropdown-menu,
+    faceplate-menu,
+    faceplate-modal,
+    shreddit-post,
+    div[data-testid="post-container"],
+    article[data-testid="post-container"],
+    shreddit-comment,
+    div[data-testid="comment"],
+    [data-testid="frontpage-sidebar"],
+    [data-testid="subreddit-sidebar"],
+    [data-testid="search-results"],
+    [role="dialog"],
+    [role="menu"],
+    [role="tooltip"]
+  ) {
+    position: relative !important;
+    background:
+      linear-gradient(var(--panel), var(--panel)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.65), rgba(8, 206, 241, 0.35)) border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    clip-path: var(--poly1);
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(255, 0, 89, 0.08),
+      0 0 18px rgba(255, 0, 89, 0.10),
+      inset 0 0 18px rgba(76, 255, 193, 0.04);
+    backdrop-filter: blur(10px) saturate(120%);
+  }
+
+  :where(
+    faceplate-card,
+    faceplate-dropdown-menu,
+    faceplate-menu,
+    faceplate-modal,
+    shreddit-post,
+    div[data-testid="post-container"],
+    article[data-testid="post-container"],
+    shreddit-comment,
+    div[data-testid="comment"],
+    [data-testid="frontpage-sidebar"],
+    [data-testid="subreddit-sidebar"],
+    [data-testid="search-results"],
+    [role="dialog"],
+    [role="menu"],
+    [role="tooltip"]
+  )::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 32%;
+    max-width: 180px;
+    height: 2px;
+    background: var(--borderc);
+    box-shadow: 0 0 10px var(--lg1);
+    pointer-events: none;
+    animation: galaw1 0.45s 1 linear;
+  }
+
+  :where(
+    faceplate-card,
+    shreddit-post,
+    div[data-testid="post-container"],
+    article[data-testid="post-container"],
+    shreddit-comment,
+    div[data-testid="comment"],
+    [data-testid="frontpage-sidebar"],
+    [data-testid="subreddit-sidebar"]
+  ):hover {
+    box-shadow:
+      0 0 0 1px rgba(76, 255, 193, 0.20),
+      0 0 22px rgba(255, 0, 89, 0.14),
+      inset 0 0 18px rgba(76, 255, 193, 0.06);
+  }
+
+  [role="listbox"] {
+    position: relative !important;
+    background:
+      linear-gradient(var(--panel-strong), var(--panel-strong)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.65), rgba(8, 206, 241, 0.35)) border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    clip-path: var(--poly1);
+    overflow: hidden;
+    backdrop-filter: blur(12px) saturate(120%);
+    animation: galaw3 0.25s 1 linear;
+  }
+
+  [role="option"] {
+    border-radius: 0 !important;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  [role="option"]:hover,
+  [role="option"][aria-selected="true"] {
+    background: rgba(255, 0, 89, 0.08) !important;
+    color: var(--lg4) !important;
+  }
+
+  :where(
+    shreddit-post,
+    div[data-testid="post-container"],
+    article[data-testid="post-container"]
+  ) :where(h1, h2, h3, h4) {
+    color: var(--tx1) !important;
+    text-shadow: 0 0 8px rgba(255, 179, 0, 0.30);
+  }
+
+  :where(
+    shreddit-post,
+    div[data-testid="post-container"],
+    article[data-testid="post-container"],
+    shreddit-comment,
+    div[data-testid="comment"]
+  ) :where(time, small, .text-neutral-content-weak) {
+    color: var(--tx3) !important;
+  }
+
+  shreddit-gallery-carousel .text-primary-onBackground {
+    color: var(--tx1) !important;
+  }
+
+  shreddit-gallery-carousel .text-coolgray-350 {
+    color: var(--tx3) !important;
+  }
+
+  #pdp-credit-bar {
+    --color-neutral-background: var(--panel-strong);
+    --color-neutral-content: var(--tx1);
+    --color-neutral-content-weak: var(--tx3);
+    --color-primary-hover: var(--lg4);
+  }
+
+  shreddit-comment-tree,
+  shreddit-comment,
+  div[data-testid="comment"] {
+    --threadline-color: rgba(76, 255, 193, 0.28) !important;
+  }
+
+  :where(
+    shreddit-comment,
+    div[data-testid="comment"]
+  ) {
+    border-left: 1px solid rgba(76, 255, 193, 0.16) !important;
+  }
+
+  :where(
+    shreddit-comment,
+    div[data-testid="comment"]
+  ):hover {
+    border-left-color: var(--acc2) !important;
+  }
+
+  :where(
+    [class*="flair"],
+    [id*="flair"],
+    [data-testid*="flair"],
+    [class*="badge"],
+    [data-testid*="badge"]
+  ) {
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    background:
+      linear-gradient(180deg, rgba(66, 18, 74, 0.55), rgba(30, 8, 33, 0.90)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.60), rgba(8, 206, 241, 0.35)) border-box !important;
+    color: var(--tx2) !important;
+    clip-path: var(--poly-chip1);
+    box-shadow:
+      inset 0 0 10px rgba(255, 255, 255, 0.02),
+      0 0 10px rgba(255, 0, 89, 0.08);
+  }
+
+  :where(
+    button[aria-label*="upvote" i],
+    [id*="upvote"],
+    [data-testid*="upvote"]
+  ) {
+    color: var(--acc) !important;
+  }
+
+  :where(
+    button[aria-label*="upvote" i],
+    [id*="upvote"],
+    [data-testid*="upvote"]
+  ):hover,
+  :where(
+    button[aria-label*="upvote" i][aria-pressed="true"],
+    [data-testid*="upvote"][aria-pressed="true"],
+    [id*="upvote"][aria-pressed="true"]
+  ) {
+    background:
+      linear-gradient(180deg, rgba(255, 0, 89, 0.24), rgba(30, 8, 33, 0.80)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.75), rgba(255, 179, 0, 0.35)) border-box !important;
+    box-shadow:
+      0 0 18px rgba(255, 0, 89, 0.22),
+      inset 0 0 0 1px rgba(255, 0, 89, 0.30);
+  }
+
+  :where(
+    button[aria-label*="downvote" i],
+    [id*="downvote"],
+    [data-testid*="downvote"]
+  ) {
+    color: var(--acc2) !important;
+  }
+
+  :where(
+    button[aria-label*="downvote" i],
+    [id*="downvote"],
+    [data-testid*="downvote"]
+  ):hover,
+  :where(
+    button[aria-label*="downvote" i][aria-pressed="true"],
+    [data-testid*="downvote"][aria-pressed="true"],
+    [id*="downvote"][aria-pressed="true"]
+  ) {
+    background:
+      linear-gradient(180deg, rgba(76, 255, 193, 0.18), rgba(30, 8, 33, 0.80)) padding-box,
+      linear-gradient(135deg, rgba(76, 255, 193, 0.70), rgba(8, 206, 241, 0.35)) border-box !important;
+    box-shadow:
+      0 0 18px rgba(76, 255, 193, 0.20),
+      inset 0 0 0 1px rgba(76, 255, 193, 0.26);
+  }
+
+  pre,
+  code,
+  kbd,
+  samp {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
+  }
+
+  pre,
+  code:not(pre code) {
+    background: rgba(9, 6, 16, 0.85) !important;
+    color: var(--tx3) !important;
+    border: 1px solid rgba(8, 206, 241, 0.18) !important;
+    box-shadow: inset 0 0 12px rgba(8, 206, 241, 0.04);
+  }
+
+  pre {
+    clip-path: var(--poly1);
+    padding: 0.9em 1em !important;
+    overflow: auto;
+  }
+
+  pre code {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  :not(pre) > code {
+    padding: 0.15em 0.45em !important;
+    border-radius: 0 !important;
+  }
+
+  blockquote {
+    border-left: 2px solid var(--acc) !important;
+    background: rgba(255, 0, 89, 0.06) !important;
+    color: var(--tx1) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 0, 89, 0.08);
+  }
+
+  table {
+    border-collapse: collapse !important;
+    background: rgba(30, 8, 33, 0.68) !important;
+    border: 1px solid rgba(127, 165, 255, 0.18) !important;
+  }
+
+  th,
+  td {
+    border: 1px solid rgba(127, 165, 255, 0.18) !important;
+    color: var(--tx1) !important;
+  }
+
+  th {
+    background: rgba(255, 0, 89, 0.12) !important;
+    color: #ffffff !important;
+  }
+
+  tr:nth-child(even) td {
+    background: rgba(76, 255, 193, 0.03) !important;
+  }
+
+  mark {
+    background: rgba(255, 217, 0, 0.20) !important;
+    color: #ffffff !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 217, 0, 0.25);
+  }
+
+  kbd {
+    padding: 0.15em 0.45em;
+    border-radius: 0 !important;
+    background:
+      linear-gradient(180deg, rgba(66, 18, 74, 0.70), rgba(30, 8, 33, 0.92)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.45), rgba(8, 206, 241, 0.25)) border-box !important;
+    border: 1px solid transparent !important;
+    color: var(--tx2) !important;
+    clip-path: var(--poly-chip1);
+  }
+
+  hr {
+    border: 0 !important;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 0, 89, 0.55),
+      rgba(8, 206, 241, 0.55),
+      transparent
+    ) !important;
+  }
+
+  img,
+  video {
+    border-radius: 0 !important;
+  }
+
+  :where(
+    figure img,
+    figure video,
+    shreddit-post img,
+    shreddit-post video,
+    div[data-testid="post-container"] img,
+    div[data-testid="post-container"] video,
+    iframe,
+    canvas
+  ) {
+    border: 1px solid rgba(8, 206, 241, 0.16) !important;
+    box-shadow: 0 0 16px rgba(8, 206, 241, 0.08);
+  }
+
+  footer,
+  [role="contentinfo"] {
+    background: linear-gradient(180deg, rgba(30, 8, 33, 0.65), rgba(20, 5, 22, 0.85)) !important;
+    border-top: 1px solid var(--line-strong) !important;
+    box-shadow: 0 -10px 20px rgba(255, 0, 89, 0.05);
+  }
+
+  faceplate-modal,
+  faceplate-dropdown-menu,
+  faceplate-menu,
+  [role="dialog"],
+  [role="menu"],
+  [role="tooltip"] {
+    animation: galaw2 0.25s 1 linear;
+  }
+
+  faceplate-toast,
+  shreddit-snackbar,
+  [role="alertdialog"] {
+    background:
+      linear-gradient(var(--panel-strong), var(--panel-strong)) padding-box,
+      linear-gradient(135deg, rgba(255, 0, 89, 0.70), rgba(255, 217, 0, 0.45)) border-box !important;
+    border: 1px solid transparent !important;
+    border-radius: 0 !important;
+    clip-path: var(--poly1);
+    color: var(--tx1) !important;
+    box-shadow: 0 0 22px rgba(255, 0, 89, 0.16);
+  }
+
+  dialog::backdrop {
+    background: var(--scrim) !important;
+    backdrop-filter: blur(6px) saturate(120%);
+  }
+
+  [class*="skeleton"],
+  [class*="placeholder"] {
+    background-color: rgba(66, 18, 74, 0.45) !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 0, 89, 0.08);
+  }
+
+}

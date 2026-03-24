@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reddit Neon Cyberyadix Remix</title>
+  <meta
+    name="description"
+    content="A neon cyberpunk userstyle for Reddit with angular panels, glowing accents, scanlines, and futuristic typography."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Oxanium:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      --font-ui: "Oxanium", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-display: "Orbitron", "Oxanium", system-ui, sans-serif;
+
+      --acc: #ff0059;
+      --acc2: #4cffc1;
+
+      --bg1: #42124a;
+      --bg2: #1e0821;
+
+      --panel: rgba(30, 8, 33, 0.76);
+      --panel-strong: rgba(24, 6, 27, 0.9);
+      --panel-soft: rgba(42, 10, 48, 0.66);
+      --panel-hover: rgba(255, 0, 89, 0.08);
+
+      --tx1: #ffb300;
+      --tx2: #08cef1;
+      --tx3: #7fa5ff;
+      --muted: #9a86ac;
+
+      --line: rgba(127, 165, 255, 0.18);
+      --line-strong: rgba(255, 0, 89, 0.36);
+
+      --rep1: repeating-linear-gradient(
+        to top,
+        rgba(255, 255, 255, 0.03) 0 2px,
+        transparent 2px 4px
+      );
+
+      --grid:
+        linear-gradient(rgba(76, 255, 193, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(76, 255, 193, 0.08) 1px, transparent 1px);
+
+      --es: 1rem;
+      --es2: 0.65rem;
+      --maxw: 1200px;
+
+      --poly-panel: polygon(
+        var(--es) 0,
+        calc(100% - var(--es)) 0,
+        100% var(--es),
+        100% calc(100% - var(--es)),
+        calc(100% - var(--es)) 100%,
+        var(--es) 100%,
+        0 calc(100% - var(--es)),
+        0 var(--es)
+      );
+
+      --poly-chip: polygon(
+        0 0,
+        calc(100% - var(--es2)) 0,
+        100% var(--es2),
+        100% calc(100% - var(--es2)),
+        calc(100% - var(--es2)) 100%,
+        var(--es2) 100%,
+        0 calc(100% - var(--es2)),
+        0 var(--es2)
+      );
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-ui);
+      color: var(--tx1);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(255, 0, 89, 0.14), transparent 28%),
+        radial-gradient(circle at 85% 10%, rgba(76, 255, 193, 0.10), transparent 24%),
+        linear-gradient(180deg, rgba(66, 18, 74, 0.62), rgba(30, 8, 33, 0.98)),
+        var(--bg2);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        var(--rep1),
+        linear-gradient(180deg, rgba(30, 8, 33, 0.18), rgba(30, 8, 33, 0.54));
+      opacity: 0.4;
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(255, 0, 89, 0.13), transparent 22%),
+        radial-gradient(circle at 86% 14%, rgba(76, 255, 193, 0.09), transparent 20%),
+        var(--grid);
+      background-size: auto, auto, 36px 36px;
+      mix-blend-mode: screen;
+      opacity: 0.18;
+      animation: wallpaperPulse 12s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--tx2);
+      text-decoration-color: rgba(8, 206, 241, 0.35);
+      transition:
+        color 0.15s ease,
+        text-shadow 0.15s ease,
+        text-decoration-color 0.15s ease;
+    }
+
+    a:hover {
+      color: #ffc233;
+      text-shadow: 0 0 10px currentColor;
+      text-decoration-color: currentColor;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: rgba(255, 0, 89, 0.35);
+      color: #ffffff;
+    }
+
+    *:focus-visible {
+      outline: 1px solid var(--acc2);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 3px rgba(76, 255, 193, 0.16);
+    }
+
+    .container {
+      width: min(var(--maxw), calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    section[id] {
+      scroll-margin-top: 6rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(30, 8, 33, 0.92), rgba(30, 8, 33, 0.82));
+      border-bottom: 1px solid var(--line-strong);
+      box-shadow:
+        0 0 20px rgba(255, 0, 89, 0.14),
+        0 1px 0 rgba(76, 255, 193, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(26%, 260px);
+      height: 3px;
+      background: linear-gradient(225deg, #ff0059 0%, #ff0059 75%, rgba(255, 115, 0, 0) 75%);
+      box-shadow: 0 0 12px #ffd900;
+      pointer-events: none;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 1rem;
+      color: #ffffff;
+      text-shadow:
+        0 0 8px rgba(255, 0, 89, 0.22),
+        0 0 18px rgba(255, 0, 89, 0.12);
+      animation: neonFlicker 7s infinite alternate;
+    }
+
+    .brand-sub {
+      color: var(--tx3);
+      font-size: 0.82rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.82rem 1rem;
+      border: 1px solid transparent;
+      color: var(--tx1);
+      text-decoration: none;
+      border-radius: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 0, 89, 0.15), rgba(30, 8, 33, 0.78)) padding-box,
+        linear-gradient(135deg, rgba(255, 0, 89, 0.55), rgba(8, 206, 241, 0.25)) border-box;
+      clip-path: var(--poly-chip);
+      box-shadow:
+        inset 0 0 0 1px rgba(76, 255, 193, 0.04),
+        0 0 10px rgba(255, 0, 89, 0.08);
+      transition:
+        color 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease,
+        transform 0.12s ease;
+    }
+
+    .btn:hover {
+      color: var(--acc2);
+      box-shadow:
+        inset 0 0 0 1px rgba(76, 255, 193, 0.20),
+        0 0 16px rgba(76, 255, 193, 0.12),
+        0 0 10px rgba(255, 0, 89, 0.08);
+      background:
+        linear-gradient(180deg, rgba(255, 0, 89, 0.20), rgba(30, 8, 33, 0.82)) padding-box,
+        linear-gradient(135deg, rgba(255, 0, 89, 0.65), rgba(76, 255, 193, 0.30)) border-box;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn.primary {
+      color: #ffffff;
+      background:
+        linear-gradient(180deg, rgba(255, 0, 89, 0.30), rgba(66, 18, 74, 0.96)) padding-box,
+        linear-gradient(135deg, rgba(255, 0, 89, 0.85), rgba(255, 217, 0, 0.40)) border-box;
+      box-shadow:
+        0 0 18px rgba(255, 0, 89, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .btn.primary:hover {
+      color: #ffffff;
+      box-shadow:
+        0 0 20px rgba(255, 0, 89, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+    }
+
+    .btn.ghost {
+      color: var(--tx2);
+    }
+
+    .mini-btn {
+      padding: 0.68rem 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .panel {
+      position: relative;
+      background:
+        linear-gradient(var(--panel), var(--panel)) padding-box,
+        linear-gradient(135deg, rgba(255, 0, 89, 0.65), rgba(8, 206, 241, 0.35)) border-box;
+      border: 1px solid transparent;
+      border-radius: 0;
+      clip-path: var(--poly-panel);
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px rgba(255, 0, 89, 0.08),
+        0 0 18px rgba(255, 0, 89, 0.10),
+        inset 0 0 18px rgba(76, 255, 193, 0.04);
+      backdrop-filter: blur(10px) saturate(120%);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 32%;
+      max-width: 180px;
+      height: 2px;
+      background: linear-gradient(225deg, #ff0059 0%, #ff0059 75%, rgba(255, 115, 0, 0) 75%);
+      box-shadow: 0 0 10px #ffd900;
+      pointer-events: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 1.25rem;
+      align-items: center;
+      padding: 3.25rem 0 2rem;
+    }
+
+    .eyebrow,
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid transparent;
+      background:
+        linear-gradient(180deg, rgba(66, 18, 74, 0.55), rgba(30, 8, 33, 0.90)) padding-box,
+        linear-gradient(135deg, rgba(255, 0, 89, 0.60), rgba(8, 206, 241, 0.35)) border-box;
+      clip-path: var(--poly-chip);
+      box-shadow:
+        inset 0 0 10px rgba(255, 255, 255, 0.02),
+        0 0 10px rgba(255, 0, 89, 0.08);
+    }
+
+    .eyebrow {
+      color: var(--acc2);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 5.4rem);
+      line-height: 1.02;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 0 16px rgba(255, 0, 89, 0.18);
+    }
+
+    .lead {
+      color: var(--tx3);
+      line-height: 1.75;
+      max-width: 65ch;
+      margin: 1rem 0 0;
+      font-size: 1.04rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1.35rem 0 1.35rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .stat {
+      padding: 1rem;
+    }
+
+    .stat-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat strong {
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .hero-preview {
+      padding: 1rem;
+    }
+
+    .image-frame {
+      position: relative;
+      overflow: hidden;
+      clip-path: var(--poly-panel);
+      border: 1px solid rgba(8, 206, 241, 0.16);
+      background: rgba(9, 6, 16, 0.85);
+      box-shadow: 0 0 16px rgba(8, 206, 241, 0.08);
+    }
+
+    .hero-preview .image-frame {
+      aspect-ratio: 4 / 3;
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 1rem;
+      color: var(--tx3);
+      font-size: 0.95rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .chip {
+      color: var(--tx2);
+      font-size: 0.9rem;
+    }
+
+    .section {
+      padding: 1rem 0 2.5rem;
+    }
+
+    .section-head {
+      margin-bottom: 1rem;
+    }
+
+    .kicker {
+      color: var(--acc2);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 4vw, 2.35rem);
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section-copy {
+      max-width: 70ch;
+      color: var(--tx3);
+      line-height: 1.7;
+      margin: 0.75rem 0 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card {
+      padding: 1rem;
+      min-height: 100%;
+    }
+
+    .feature-number {
+      color: var(--acc2);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      color: #ffffff;
+      margin: 0.55rem 0 0.45rem;
+      font-size: 1.02rem;
+      letter-spacing: 0.03em;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--tx3);
+      line-height: 1.65;
+    }
+
+    .preview-grid,
+    .install-grid,
+    .custom-grid,
+    .notes-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .preview-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+
+    .install-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .custom-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    }
+
+    .notes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .preview-card,
+    .steps-card,
+    .info-card,
+    .code-card,
+    .palette-card,
+    .note-card {
+      padding: 1rem;
+    }
+
+    .small-title {
+      margin: 0 0 0.65rem;
+      font-family: var(--font-display);
+      color: #ffffff;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .small-copy {
+      margin: 0;
+      color: var(--tx3);
+      line-height: 1.7;
+    }
+
+    .preview-notes ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--tx3);
+      line-height: 1.75;
+    }
+
+    .preview-notes li + li {
+      margin-top: 0.35rem;
+    }
+
+    .caption {
+      margin-top: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .steps-card ol {
+      margin: 0.5rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--tx3);
+      line-height: 1.9;
+    }
+
+    .steps-card li + li {
+      margin-top: 0.2rem;
+    }
+
+    .steps-card strong {
+      color: #ffffff;
+    }
+
+    .stack {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .link-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: rgba(20, 5, 22, 0.55);
+      border: 1px solid rgba(127, 165, 255, 0.18);
+      padding: 0.85rem 0.95rem;
+      clip-path: var(--poly-chip);
+    }
+
+    .link-box code {
+      color: var(--tx2);
+      font-size: 0.95rem;
+      overflow-wrap: anywhere;
+    }
+
+    code,
+    pre,
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    code:not(pre code) {
+      background: rgba(9, 6, 16, 0.85);
+      color: var(--tx2);
+      border: 1px solid rgba(8, 206, 241, 0.18);
+      padding: 0.15em 0.45em;
+    }
+
+    pre {
+      margin: 0;
+      padding: 1rem;
+      background: rgba(9, 6, 16, 0.85);
+      color: var(--tx3);
+      border: 1px solid rgba(8, 206, 241, 0.18);
+      box-shadow: inset 0 0 12px rgba(8, 206, 241, 0.04);
+      overflow: auto;
+      clip-path: var(--poly-panel);
+      line-height: 1.65;
+    }
+
+    kbd {
+      padding: 0.15em 0.45em;
+      background:
+        linear-gradient(180deg, rgba(66, 18, 74, 0.70), rgba(30, 8, 33, 0.92)) padding-box,
+        linear-gradient(135deg, rgba(255, 0, 89, 0.45), rgba(8, 206, 241, 0.25)) border-box;
+      border: 1px solid transparent;
+      color: var(--tx2);
+      clip-path: var(--poly-chip);
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: rgba(20, 5, 22, 0.55);
+      border: 1px solid rgba(127, 165, 255, 0.18);
+      clip-path: var(--poly-chip);
+    }
+
+    .swatch-sample {
+      flex: 0 0 2.25rem;
+      height: 2.25rem;
+      clip-path: var(--poly-chip);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .swatch strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .swatch span {
+      color: var(--tx3);
+      font-size: 0.86rem;
+    }
+
+    .note-card h3 {
+      margin: 0 0 0.55rem;
+      font-family: var(--font-display);
+      color: #ffffff;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .note-card p {
+      margin: 0;
+      color: var(--tx3);
+      line-height: 1.7;
+    }
+
+    .footer {
+      padding: 0.5rem 0 4rem;
+    }
+
+    .footer-cta {
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .footer-cta p {
+      color: var(--tx3);
+      line-height: 1.7;
+      max-width: 60ch;
+      margin: 0.9rem auto 1rem;
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-tagline {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+      margin-top: 1rem;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(4, 0, 5, 0.90);
+      backdrop-filter: blur(6px) saturate(120%);
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      width: min(1100px, 100%);
+    }
+
+    .lightbox-panel {
+      padding: 1rem;
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-family: var(--font-display);
+      color: #ffffff;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .lightbox-caption {
+      margin-top: 0.85rem;
+      color: var(--tx3);
+      line-height: 1.65;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @keyframes wallpaperPulse {
+      0% {
+        opacity: 0.14;
+      }
+      100% {
+        opacity: 0.24;
+      }
+    }
+
+    @keyframes neonFlicker {
+      0%, 18%, 22%, 25%, 54%, 100% {
+        text-shadow:
+          0 0 8px rgba(255, 0, 89, 0.22),
+          0 0 18px rgba(255, 0, 89, 0.12);
+      }
+      20%, 24%, 56% {
+        text-shadow:
+          0 0 4px rgba(255, 0, 89, 0.10),
+          0 0 8px rgba(255, 0, 89, 0.06);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero,
+      .preview-grid,
+      .install-grid,
+      .custom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        width: min(var(--maxw), calc(100% - 1rem));
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+      }
+
+      .actions,
+      .footer-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .stat-grid,
+      .features-grid,
+      .palette-grid,
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2.25rem;
+      }
+
+      .lead {
+        font-size: 1rem;
+      }
+
+      .preview-meta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .lightbox-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-title">Reddit Neon Cyberyadix Remix</span>
+        <span class="brand-sub">Neon cyberpunk theme</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a class="btn mini-btn" href="#features">Features</a>
+        <a class="btn mini-btn" href="#preview">Preview</a>
+        <a class="btn mini-btn" href="#install">Install</a>
+        <a class="btn mini-btn" href="#customize">Customize</a>
+        <a
+          class="btn primary mini-btn"
+          href="https://userstyles.world/style/27268/reddit-neon-cyberyadix"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Install Style
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="container hero">
+      <div>
+        <div class="eyebrow">UserCSS / Reddit / Neon Remix</div>
+
+        <h1>Reddit Neon<br />Cyberyadix Remix</h1>
+
+        <p class="lead">
+          An extensive neon cyberpunk Reddit theme inspired by YAD’s Cyberyadix look — rebuilt here as a
+          repo landing page with the same palette, clipped geometry, glowing chrome, and futuristic typography.
+        </p>
+
+        <p class="lead">
+          It is loud on purpose: hot pink and cyan accents, amber-highlighted headlines, dark glassy panels,
+          scanline ambience, stylized controls, and a stronger visual identity across the current Reddit web UI.
+        </p>
+
+        <div class="actions">
+          <a
+            class="btn primary"
+            href="https://userstyles.world/style/27268/reddit-neon-cyberyadix"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install on UserStyles.world
+          </a>
+
+          <a
+            class="btn primary"
+            href="https://github.com/TheAnonymousCrusher/neon-cyberyadix/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Github Repo
+          </a>
+
+
+          <a class="btn" href="#install">How to Install</a>
+        </div>
+
+        <div class="stat-grid">
+          <article class="panel stat">
+            <span class="stat-label">Version</span>
+            <strong>2026.03.24.1</strong>
+          </article>
+
+          <article class="panel stat">
+            <span class="stat-label">Target</span>
+            <strong>reddit.com / current UI</strong>
+          </article>
+
+          <article class="panel stat">
+            <span class="stat-label">Format</span>
+            <strong>UserCSS / Stylus</strong>
+          </article>
+
+          <article class="panel stat">
+            <span class="stat-label">Vibe</span>
+            <strong>Neon cyberpunk / angular UI</strong>
+          </article>
+        </div>
+      </div>
+
+      <aside class="panel hero-preview">
+        <div class="image-frame">
+          <img
+            src="screenshot1.png"
+            alt="Preview screenshot of the Reddit Neon Cyberyadix Remix theme"
+            loading="eager"
+            style="aspect-ratio: 16 / 9 !important;"
+          />
+        </div>
+
+        <div class="preview-meta">
+          <button class="btn mini-btn ghost" type="button" data-open-lightbox>
+            Open full preview
+          </button>
+        </div>
+
+        <hr>
+
+        <div class="chips" aria-label="Theme highlights">
+          <span class="chip">Token remap</span>
+          <span class="chip">Neon accents</span>
+          <span class="chip">Angular panels</span>
+          <span class="chip">Cyber typography</span>
+          <span class="chip">Glow-heavy UI</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Why it feels like a real theme</div>
+          <h2 class="section-title">Not just a recolor</h2>
+          <p class="section-copy">
+            The style has a system behind it. Colors are pushed through Reddit’s tokens, geometric shapes repeat
+            across UI surfaces, and the same design language reaches posts, comments, search, tabs, menus, flairs,
+            code blocks, and dialogs.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="panel feature-card">
+            <div class="feature-number">01 / Global system</div>
+            <h3>Deep token override coverage</h3>
+            <p>
+              Semantic Reddit colors are remapped so the theme actually carries through the app instead of only
+              repainting obvious boxes. It feels more coherent because the foundation is themed, not just the skin.
+            </p>
+          </article>
+
+          <article class="panel feature-card">
+            <div class="feature-number">02 / Geometry</div>
+            <h3>Angular clipped panel language</h3>
+            <p>
+              Cards, controls, chips, and surfaces reuse the same sharp-corner motif. That consistency gives the
+              entire theme a recognizable chrome rather than a bunch of unrelated flashy elements.
+            </p>
+          </article>
+
+          <article class="panel feature-card">
+            <div class="feature-number">03 / Typography</div>
+            <h3>Cyber fonts with intent</h3>
+            <p>
+              Orbitron for display and Oxanium for UI is a strong pairing here. It pushes the cyberpunk vibe without
+              totally wrecking legibility, especially for headers, tabs, and control labels.
+            </p>
+          </article>
+
+          <article class="panel feature-card">
+            <div class="feature-number">04 / Controls</div>
+            <h3>Styled search, buttons, tabs, inputs</h3>
+            <p>
+              This isn’t just about posts. Inputs, buttons, menus, tabs, and vote controls get the same glow-heavy
+              treatment, which makes the experience feel deliberately designed instead of partially themed.
+            </p>
+          </article>
+
+          <article class="panel feature-card">
+            <div class="feature-number">05 / Content surfaces</div>
+            <h3>Comments, code, tables, media</h3>
+            <p>
+              The polish extends into the “boring” parts: code blocks, quotes, tables, comment threading, badges, and
+              media frames. Those details are what make a style feel finished.
+            </p>
+          </article>
+
+          <article class="panel feature-card">
+            <div class="feature-number">06 / Atmosphere</div>
+            <h3>Scanlines, glow, layered ambience</h3>
+            <p>
+              The theme adds environmental texture through glow, transparency, scanline treatment, and ambient color
+              bloom. It has presence. It doesn’t look like default Reddit wearing neon makeup.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Preview</div>
+          <h2 class="section-title">One look says most of it</h2>
+          <p class="section-copy">
+            The layout is already built to showcase the
+            theme cleanly and give it a more public-facing landing page instead of just “here’s a recolor”.
+          </p>
+        </div>
+
+        <div class="preview-grid">
+          <article class="panel preview-card">
+            <div class="image-frame">
+              <img
+                src="screenshot1.png"
+                alt="Large screenshot preview of Reddit Neon Cyberyadix Remix"
+                loading="lazy"
+              />
+            </div>
+            <p class="caption">
+              Drop <code>screenshot1.png</code> in the same folder as this file so the preview renders correctly on
+              GitHub Pages or any static host.
+            </p>
+          </article>
+
+          <article class="panel preview-card preview-notes">
+            <h3 class="small-title">What to notice in the shot</h3>
+            <ul>
+              <li>The pink / cyan split gives the UI energy without flattening everything into one accent color.</li>
+              <li>Amber primary text helps important headings pop against the darker translucent surfaces.</li>
+              <li>Clipped corners and glowing borders keep the chrome feeling consistent across panels.</li>
+              <li>Typography choices are part of the look, not just a cosmetic afterthought.</li>
+              <li>The theme is dramatic, but still structured enough that Reddit remains usable.</li>
+            </ul>
+
+            <div class="chips">
+              <span class="chip">Posts</span>
+              <span class="chip">Comments</span>
+              <span class="chip">Sidebars</span>
+              <span class="chip">Menus</span>
+              <span class="chip">Inputs</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Install</div>
+          <h2 class="section-title">Quick and dead simple</h2>
+          <p class="section-copy">
+            The easiest path is still Stylus + UserStyles.world. No build step, no setup script, no nonsense —
+            just install the style, refresh Reddit, and enjoy the glow.
+          </p>
+        </div>
+
+        <div class="install-grid">
+          <article class="panel steps-card">
+            <h3 class="small-title">Recommended install flow</h3>
+            <ol>
+              <li><strong>Install Stylus</strong> in your browser.</li>
+              <li>
+                <strong>Open the style page</strong> on UserStyles.world.
+              </li>
+              <li>
+                <strong>Click Install</strong> and let Stylus handle the rest.
+              </li>
+              <li>
+                <strong>Reload Reddit</strong> if it was already open.
+              </li>
+              <li>
+                <strong>Optionally tweak the top variables</strong> if you want to retune the palette or geometry.
+              </li>
+            </ol>
+
+            <div class="actions" style="margin-top: 1rem;">
+              <a
+                class="btn primary"
+                href="https://userstyles.world/style/27268/reddit-neon-cyberyadix"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open UserStyles.world
+              </a>
+              <button
+                class="btn"
+                type="button"
+                data-copy="https://userstyles.world/style/27268/reddit-neon-cyberyadix"
+              >
+                Copy install URL
+              </button>
+            </div>
+          </article>
+
+          <div class="stack">
+            <article class="panel info-card">
+              <h3 class="small-title">Install URL</h3>
+              <div class="link-box">
+                <code>https://userstyles.world/style/27268/reddit-neon-cyberyadix</code>
+              </div>
+            </article>
+
+            <article class="panel info-card">
+              <h3 class="small-title">Scope note</h3>
+              <p class="small-copy">
+                This theme is clearly aimed at the current <code>reddit.com</code> interface. It is not an
+                <code>old.reddit.com</code> theme, and like any Reddit userstyle, selectors may need occasional
+                maintenance as the site changes.
+              </p>
+            </article>
+
+            <article class="panel info-card">
+              <h3 class="small-title">Website enhancement choice</h3>
+              <p class="small-copy">
+                This landing page recreates the vibe mainly with CSS-generated ambience instead of depending on the
+                same third-party wallpaper assets as the userstyle. That keeps the site more robust on static hosting.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="customize" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Customize</div>
+          <h2 class="section-title">Most of the personality is editable up top</h2>
+          <p class="section-copy">
+            The original file already does the right thing here: the most important visual decisions are controlled
+            by a tight set of variables. That makes customization fast without rewriting half the stylesheet.
+          </p>
+        </div>
+
+        <div class="custom-grid">
+          <article class="panel code-card">
+            <h3 class="small-title">Quick edit knobs</h3>
+            <pre><code>:root {
+  --font-ui: "Oxanium Neon", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Orbitron Neon", "Oxanium Neon", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --acc: #ff0059;
+  --acc2: #4cffc1;
+
+  --panel: rgba(30, 8, 33, 0.76);
+  --panel-strong: rgba(24, 6, 27, 0.90);
+  --panel-soft: rgba(42, 10, 48, 0.64);
+
+  --tx1: #ffb300;
+  --tx2: #08cef1;
+  --tx3: #7fa5ff;
+  --muted: #8f7aa3;
+
+  --es: 1.15em;
+  --es2: 0.65em;
+}</code></pre>
+          </article>
+
+          <article class="panel palette-card">
+            <h3 class="small-title">Palette and feel</h3>
+
+            <div class="palette-grid">
+              <div class="swatch">
+                <div class="swatch-sample" style="background:#ff0059;"></div>
+                <div>
+                  <strong>Main accent</strong>
+                  <span>#ff0059</span>
+                </div>
+              </div>
+
+              <div class="swatch">
+                <div class="swatch-sample" style="background:#4cffc1;"></div>
+                <div>
+                  <strong>Secondary accent</strong>
+                  <span>#4cffc1</span>
+                </div>
+              </div>
+
+              <div class="swatch">
+                <div class="swatch-sample" style="background:#ffb300;"></div>
+                <div>
+                  <strong>Primary text</strong>
+                  <span>#ffb300</span>
+                </div>
+              </div>
+
+              <div class="swatch">
+                <div class="swatch-sample" style="background:#08cef1;"></div>
+                <div>
+                  <strong>Link / cyan text</strong>
+                  <span>#08cef1</span>
+                </div>
+              </div>
+
+              <div class="swatch">
+                <div class="swatch-sample" style="background:rgba(30,8,33,0.76);"></div>
+                <div>
+                  <strong>Panel</strong>
+                  <span>rgba(30, 8, 33, 0.76)</span>
+                </div>
+              </div>
+
+              <div class="swatch">
+                <div class="swatch-sample" style="background:rgba(24,6,27,0.90);"></div>
+                <div>
+                  <strong>Panel strong</strong>
+                  <span>rgba(24, 6, 27, 0.90)</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="caption">
+              If you only tweak five things, start with <code>--acc</code>, <code>--acc2</code>,
+              <code>--tx1</code>, <code>--panel</code>, and <code>--es</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Practical notes</div>
+          <h2 class="section-title">Stuff worth saying out loud</h2>
+          <p class="section-copy">
+            Themes like this get remembered because they’re opinionated — but the practical side matters too.
+            These are the caveats I’d surface publicly so the repo feels polished and honest.
+          </p>
+        </div>
+
+        <div class="notes-grid">
+          <article class="panel note-card">
+            <h3>Current Reddit UI</h3>
+            <p>
+              This theme is built around the current Reddit web interface and its modern component structure. If Reddit
+              renames things or shifts markup, some selectors will eventually need maintenance.
+            </p>
+          </article>
+
+          <article class="panel note-card">
+            <h3>External assets</h3>
+            <p>
+              Thea userstyle uses remote fonts and imagery. That’s fine, but it means some flavor can disappear
+              if a host changes, blocks hotlinking, or goes down. The core styling still works.
+            </p>
+          </article>
+
+          <article class="panel note-card">
+            <h3>Performance</h3>
+            <p>
+              Heavy glow, clipped corners, transparency, and filter effects look great, but they can cost a little on
+              very long pages or weaker hardware. A future “lite” variant could be a nice optional extra.
+            </p>
+          </article>
+
+          <article class="panel note-card">
+            <h3>Accessibility and motion</h3>
+            <p>
+              This website includes reduced-motion handling, and the theme would also benefit from a similar mindset:
+              keeping the style intense while making sure text contrast and motion don’t become the tax for the vibe.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="panel footer-cta">
+        <h2 class="section-title" style="font-size: clamp(1.35rem, 3vw, 2rem); margin: 0;">
+          Made for people who like loud themes <br>and clean edges
+        </h2>
+        <br>
+               <div class="footer-actions">
+          <a
+            class="btn primary"
+            href="https://userstyles.world/style/27268/reddit-neon-cyberyadix"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Install the Style
+          </a>
+           <a
+            class="btn primary"
+            href="https://github.com/TheAnonymousCrusher/neon-cyberyadix/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Check out Repo
+          </a>
+
+          <button
+            class="btn"
+            type="button"
+            data-copy="https://userstyles.world/style/27268/reddit-neon-cyberyadix"
+          >
+            Copy Install URL
+          </button>
+        </div>
+
+        <div class="footer-tagline">Reddit Neon Cyberyadix Remix</div>
+      </div>
+    </div>
+  </footer>
+
+  <div
+    id="lightbox"
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+  >
+    <div class="lightbox-inner">
+      <div class="panel lightbox-panel">
+        <div class="lightbox-header">
+          <h2 id="lightbox-title" class="lightbox-title">Screenshot Preview</h2>
+          <button class="btn mini-btn" type="button" data-close-lightbox aria-label="Close screenshot preview">
+            Close
+          </button>
+        </div>
+
+        <div class="image-frame">
+          <img
+            src="screenshot1.png"
+            alt="Expanded preview of Reddit Neon Cyberyadix Remix"
+          />
+        </div>
+
+        <p class="lightbox-caption">
+          Press <kbd>Esc</kbd> or click outside the panel to close.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById("lightbox");
+    const openButtons = document.querySelectorAll("[data-open-lightbox]");
+    const closeButton = document.querySelector("[data-close-lightbox]");
+
+    function openLightbox() {
+      lightbox.classList.add("open");
+      document.body.style.overflow = "hidden";
+      closeButton.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    openButtons.forEach((button) => {
+      button.addEventListener("click", openLightbox);
+    });
+
+    closeButton.addEventListener("click", closeLightbox);
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
+      }
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      const originalLabel = button.textContent.trim();
+
+      button.addEventListener("click", async () => {
+        const text = button.getAttribute("data-copy");
+
+        try {
+          await copyText(text);
+          button.textContent = "Copied";
+        } catch {
+          button.textContent = "Copy failed";
+        }
+
+        setTimeout(() => {
+          button.textContent = originalLabel;
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

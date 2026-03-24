@@ -74,7 +74,7 @@
     --rep1: repeating-linear-gradient(to top, rgba(255, 255, 255, 0.031) 0 2px, transparent 2px 4px);
     --borderc: linear-gradient(225deg, #ff0059 0%, #ff0059 75%, rgba(255, 115, 0, 0) 75%);
     --wallpa1: url("https://mir-s3-cdn-cf.behance.net/project_modules/fs/c7286551396917.58ec7a3b3e805.jpg");
-    --cyberyadix: url("https://i.ibb.co/0XJdYkv/cyberyadix.png");
+    /*--cyberyadix: url("https://i.ibb.co/0XJdYkv/cyberyadix.png");*/
 
     --bw: 1px;
     --bw2: 1px;
